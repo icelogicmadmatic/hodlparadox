@@ -1,0 +1,2152 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="moderne">
+  <title>Ngopi Dulu, Baru Bicara HODL — Realita Pasar Bitcoin</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Lexend:wght@100..900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces (Moderne) */
+      --background: #f4ecdc;
+      --surface-container-low: #fbf6ea;
+      --surface-container: #e9dcc0;
+      --surface-container-high: #e0cfaa;
+
+      /* Ink */
+      --on-surface: #2b2a26;
+      --on-surface-variant: #55524a;
+
+      /* Rules */
+      --outline: #2b2a26;
+      --outline-variant: #d9cdb3;
+
+      /* Accents */
+      --primary: #1f6f6b;
+      --on-primary: #ffffff;
+      --primary-container: #bcd9d2;
+      --on-primary-container: #17504d;
+      --secondary: #ad431b;
+      --tertiary: #e0a526;
+      --error: #9a1f3a;
+      --on-error: #ffffff;
+
+      /* Data series, in order of use */
+      --data-1: #1f6f6b;
+      --data-2: #d9572b;
+      --data-3: #a87710;
+      --data-4: #6b4a2e;
+      --data-context: #a39880;
+
+      /* Fonts */
+      --font-headline: 'DM Serif Display', serif;
+      --font-body: 'Lexend', sans-serif;
+      --font-label: 'Lexend', sans-serif;
+
+      /* Shape */
+      --rounded: 9999px;
+      --rounded-lg: 2.25rem 0.5rem 2.25rem 0.5rem;
+      --rounded-full: 9999px;
+
+      /* Style effects */
+      --ink-border: 2px solid var(--outline);
+      --hairline-border: 1px solid var(--outline-variant);
+      --leaf-mirror: 0.5rem 2.25rem 0.5rem 2.25rem;
+      --mustard-wash: color-mix(in srgb, var(--tertiary) 45%, var(--background));
+      --mustard-soft: color-mix(in srgb, var(--tertiary) 22%, var(--background));
+      --orange-soft: color-mix(in srgb, var(--data-2) 16%, var(--background));
+      --teal-soft: color-mix(in srgb, var(--primary) 14%, var(--background));
+      --orb-r: 2.25rem;
+      --orb-r-small: 1.75rem;
+      --orb-clearance: 10.5rem;
+      --orbs:
+        radial-gradient(circle at calc(100% - 4.375rem) 4.5rem, color-mix(in srgb, var(--data-2) 90%, transparent) var(--orb-r-small), transparent calc(var(--orb-r-small) + 1px)),
+        radial-gradient(circle at calc(100% - 6.25rem) 3.625rem, color-mix(in srgb, var(--primary) 85%, transparent) var(--orb-r), transparent calc(var(--orb-r) + 1px)),
+        radial-gradient(circle at calc(100% - 8.75rem) 4.375rem, var(--tertiary) var(--orb-r), transparent calc(var(--orb-r) + 1px));
+
+      /* Shared semantic & focus tokens */
+      --positive: #1f6f6b;
+      --warning: #a87710;
+      --focus: #1f6f6b;
+
+      /* Narrative type scale */
+      --display-size: clamp(2.5rem, 1.35rem + 4.3vw, 4.75rem);
+      --headline-size: clamp(1.75rem, 1.2rem + 2.1vw, 2.5rem);
+      --subhead-size: clamp(1.1875rem, 1.05rem + 0.55vw, 1.45rem);
+      --body-size: clamp(1.0625rem, 1rem + 0.25vw, 1.15rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 5.5rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.62;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-2xl);
+      padding: var(--space-lg);
+      max-width: 1160px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Typography helpers */
+    .display-title {
+      font-family: var(--font-headline);
+      font-weight: 400;
+      font-size: var(--display-size);
+      line-height: 1.05;
+      letter-spacing: -0.01em;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-md) 0;
+      max-width: 16ch;
+    }
+
+    .display-title .accent-word {
+      color: var(--secondary);
+      font-style: italic;
+    }
+
+    h2.section-title {
+      font-family: var(--font-headline);
+      font-weight: 400;
+      font-size: var(--headline-size);
+      line-height: 1.1;
+      letter-spacing: -0.01em;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-sm) 0;
+      max-width: 24ch;
+    }
+
+    h2.section-title .accent-word {
+      color: var(--secondary);
+      font-style: italic;
+    }
+
+    h3.subhead {
+      font-family: var(--font-headline);
+      font-weight: 400;
+      font-size: var(--subhead-size);
+      line-height: 1.2;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-sm) 0;
+    }
+
+    .north-star-line {
+      font-family: var(--font-body);
+      font-weight: 500;
+      font-size: 1.08rem;
+      line-height: 1.5;
+      color: var(--primary);
+      margin: 0 0 var(--space-lg) 0;
+      max-width: 58ch;
+    }
+
+    .prose {
+      max-width: 62ch;
+      margin: 0 0 var(--space-md) 0;
+      color: var(--on-surface);
+    }
+
+    .prose strong {
+      font-weight: 600;
+    }
+
+    .quote-warkop {
+      font-family: var(--font-headline);
+      font-style: italic;
+      font-size: 1.38rem;
+      line-height: 1.35;
+      color: var(--on-surface);
+      border-left: 3px solid var(--secondary);
+      padding-left: var(--space-lg);
+      margin: var(--space-lg) 0;
+      max-width: 44ch;
+    }
+
+    .stamp-label {
+      display: inline-block;
+      font-family: var(--font-label);
+      font-weight: 500;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      background: var(--secondary);
+      color: var(--on-primary);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      margin-bottom: var(--space-sm);
+    }
+
+    .kicker {
+      font-family: var(--font-label);
+      font-weight: 500;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--on-surface-variant);
+      margin: 0 0 var(--space-xs) 0;
+    }
+
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      border-radius: var(--rounded-full);
+      background: var(--on-surface);
+      color: var(--background);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      padding: var(--space-xs) var(--space-md);
+      white-space: nowrap;
+    }
+
+    .chip-sage {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border: 1px solid var(--outline);
+    }
+
+    .chip-mustard {
+      background: var(--mustard-wash);
+      color: var(--on-surface);
+      border: 1px solid var(--outline);
+    }
+
+    /* Title Block with Multiplied Orbs (Moderne Treatment 2) */
+    .title-block {
+      background-color: var(--background);
+      background-image: var(--orbs);
+      background-blend-mode: multiply;
+      background-repeat: no-repeat;
+      border-bottom: var(--ink-border);
+      padding: var(--space-xl) 0 var(--space-xl) 0;
+      position: relative;
+    }
+
+    .title-block-inner {
+      padding-inline-end: var(--orb-clearance);
+    }
+
+    .meta-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+
+    /* Jump navigation pills */
+    .chapter-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-top: var(--space-lg);
+      padding-inline-end: 0;
+    }
+
+    .pill-link {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded);
+      border: var(--ink-border);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+
+    .pill-link:hover {
+      background: var(--surface-container-high);
+    }
+
+    .pill-link.active {
+      background: var(--on-surface);
+      color: var(--background);
+    }
+
+    /* Leaf cards (Moderne Treatment 1) */
+    .leaf-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-lg);
+      margin-top: var(--space-lg);
+    }
+
+    .leaf {
+      border: var(--ink-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      background: var(--mustard-wash);
+      color: var(--on-surface);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    .leaf:nth-child(even) {
+      border-radius: var(--leaf-mirror);
+      background: var(--primary-container);
+    }
+
+    .leaf-cream {
+      border: var(--ink-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+    }
+
+    .leaf-sand {
+      border: var(--ink-border);
+      border-radius: var(--leaf-mirror);
+      padding: var(--space-lg);
+      background: var(--surface-container);
+      color: var(--on-surface);
+    }
+
+    .leaf-figure {
+      font-family: var(--font-headline);
+      font-size: clamp(2rem, 1.5rem + 1.8vw, 2.85rem);
+      line-height: 1.05;
+      color: var(--on-surface);
+      font-variant-numeric: tabular-nums;
+      margin: var(--space-xs) 0;
+    }
+
+    .leaf-caption {
+      font-size: 0.9375rem;
+      font-weight: 500;
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    /* Buttons (Moderne Treatment 3) */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-lg);
+      border-radius: var(--rounded);
+      border: var(--ink-border);
+      font-family: var(--font-label);
+      font-size: 0.9rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn-primary:hover {
+      background: var(--on-primary-container);
+    }
+
+    .btn-secondary {
+      background: var(--secondary);
+      color: var(--on-primary);
+    }
+    .btn-secondary:hover {
+      background: var(--error);
+    }
+
+    .btn-tertiary {
+      background: var(--surface-container);
+      color: var(--on-surface);
+    }
+    .btn-tertiary:hover {
+      background: var(--surface-container-high);
+    }
+
+    .btn-toggle {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+    }
+    .btn-toggle:hover {
+      background: var(--surface-container);
+    }
+    .btn-toggle[aria-pressed="true"],
+    .btn-toggle.is-active {
+      background: var(--on-surface);
+      color: var(--background);
+    }
+
+    .btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+
+    /* Section structure & dividers */
+    .story-section {
+      padding-top: var(--space-xl);
+      border-top: var(--hairline-border);
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-lg);
+    }
+
+    .asymmetric-split {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.3fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+
+    .asymmetric-split-reverse {
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+
+    /* Container queries for interactive modules */
+    .sim-wrapper {
+      container-type: inline-size;
+    }
+
+    .sim-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    @container (max-width: 720px) {
+      .sim-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    /* Form controls with visible labels */
+    .control-stack {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .field-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface);
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm);
+    }
+
+    .field-value-readout {
+      font-family: var(--font-headline);
+      font-size: 1.2rem;
+      font-weight: 400;
+      text-transform: none;
+      letter-spacing: 0;
+      color: var(--primary);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .pill-input, .pill-select {
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      border: var(--ink-border);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-weight: 500;
+      width: 100%;
+    }
+
+    .pill-select {
+      padding-right: var(--space-xl);
+      cursor: pointer;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      min-height: 44px;
+      accent-color: var(--primary);
+      cursor: pointer;
+      margin: 0;
+    }
+
+    .control-row-aligned {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: end;
+    }
+
+    /* Interactive Stat Grid */
+    .stat-pair {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(170px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .mini-stat {
+      border: var(--ink-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      background: var(--surface-container-low);
+    }
+
+    .mini-stat.is-alert {
+      background: var(--orange-soft);
+    }
+
+    .mini-stat.is-teal {
+      background: var(--primary-container);
+    }
+
+    .mini-stat.is-mustard {
+      background: var(--mustard-wash);
+    }
+
+    .mini-stat-val {
+      font-family: var(--font-headline);
+      font-size: 1.75rem;
+      line-height: 1.1;
+      font-variant-numeric: tabular-nums;
+      color: var(--on-surface);
+      margin: var(--space-xs) 0 0 0;
+    }
+
+    .mini-stat-val.is-danger {
+      color: var(--error);
+    }
+
+    .mini-stat-val.is-teal {
+      color: var(--on-primary-container);
+    }
+
+    /* Chart frame */
+    .chart-card {
+      border: var(--ink-border);
+      border-radius: var(--rounded-lg);
+      background: var(--surface-container-low);
+      padding: var(--space-lg);
+    }
+
+    .chart-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: var(--space-md);
+      margin-bottom: var(--space-md);
+    }
+
+    .chart-title {
+      font-family: var(--font-headline);
+      font-size: 1.4rem;
+      line-height: 1.15;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-xs) 0;
+    }
+
+    .chart-sub {
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+
+    .svg-stage {
+      width: 100%;
+      min-height: 290px;
+      display: block;
+      overflow: visible;
+    }
+
+    .legend-inline {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      margin-top: var(--space-sm);
+      font-size: var(--label-size);
+      font-weight: 500;
+      color: var(--on-surface-variant);
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+
+    .swatch {
+      width: 14px;
+      height: 14px;
+      border-radius: var(--rounded-full);
+      border: 1.5px solid var(--outline);
+      display: inline-block;
+    }
+    .swatch-teal { background: var(--data-1); }
+    .swatch-orange { background: var(--data-2); }
+    .swatch-mustard { background: var(--tertiary); }
+    .swatch-walnut { background: var(--data-4); }
+
+    /* Tables (Moderne spec: no vertical lines, 2px ink rule under header, sand hairlines) */
+    .table-scroll {
+      width: 100%;
+      overflow-x: auto;
+    }
+
+    table.moderne-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.95rem;
+      font-variant-numeric: tabular-nums;
+    }
+
+    table.moderne-table th {
+      text-align: left;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--ink-border);
+    }
+
+    table.moderne-table td {
+      padding: var(--space-md);
+      border-bottom: var(--hairline-border);
+      vertical-align: top;
+    }
+
+    table.moderne-table tr.row-highlight td {
+      background: var(--mustard-wash);
+      font-weight: 500;
+    }
+
+    .num-col {
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Order Book Ladder visual */
+    .orderbook-ladder {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      margin-top: var(--space-md);
+    }
+
+    .ob-row {
+      display: grid;
+      grid-template-columns: 7.5rem minmax(0, 1fr) 7rem;
+      gap: var(--space-sm);
+      align-items: center;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded-full);
+      border: 1px solid var(--outline-variant);
+      background: var(--surface-container-low);
+      font-size: 0.85rem;
+      font-variant-numeric: tabular-nums;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .ob-row.is-wiped {
+      border-color: var(--error);
+      background: var(--orange-soft);
+    }
+
+    .ob-row.is-marginal {
+      border: var(--ink-border);
+      background: var(--mustard-wash);
+      font-weight: 600;
+    }
+
+    .ob-bar-track {
+      height: 16px;
+      background: var(--surface-container);
+      border-radius: var(--rounded-full);
+      overflow: hidden;
+      border: 1px solid var(--outline-variant);
+      position: relative;
+    }
+
+    .ob-bar-fill {
+      height: 100%;
+      background: var(--data-1);
+      border-radius: var(--rounded-full);
+      transition: width var(--dur-short) var(--ease-out), background-color var(--dur-short) var(--ease-out);
+    }
+
+    .ob-row.is-wiped .ob-bar-fill {
+      background: var(--data-2);
+    }
+
+    .ob-row.is-marginal .ob-bar-fill {
+      background: var(--data-3);
+    }
+
+    /* Interactive Actor Cards (POV 1) */
+    .actor-tabs {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(175px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+
+    .actor-btn {
+      text-align: left;
+      padding: var(--space-md);
+      border: var(--ink-border);
+      border-radius: var(--rounded-lg);
+      background: var(--surface-container-low);
+      cursor: pointer;
+      min-height: 44px;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+
+    .actor-btn:hover {
+      background: var(--surface-container);
+    }
+
+    .actor-btn.is-active {
+      background: var(--primary-container);
+      border-radius: var(--leaf-mirror);
+    }
+
+    .actor-detail-box {
+      border: var(--ink-border);
+      border-radius: var(--leaf-mirror);
+      background: var(--mustard-wash);
+      padding: var(--space-lg);
+      margin-top: var(--space-md);
+    }
+
+    /* Money flow pills (POV 2) */
+    .flow-buckets {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr));
+      gap: var(--space-md);
+      margin-top: var(--space-md);
+    }
+
+    .flow-bucket {
+      border: var(--ink-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      background: var(--surface-container-low);
+    }
+
+    .flow-bucket:nth-child(even) {
+      border-radius: var(--leaf-mirror);
+    }
+
+    .flow-bar {
+      height: 10px;
+      border-radius: var(--rounded-full);
+      background: var(--surface-container);
+      margin: var(--space-sm) 0;
+      overflow: hidden;
+    }
+
+    .flow-bar > span {
+      display: block;
+      height: 100%;
+      background: var(--data-2);
+      border-radius: var(--rounded-full);
+      transition: width var(--dur-short) var(--ease-out);
+    }
+
+    .flow-bucket.is-user .flow-bar > span {
+      background: var(--data-1);
+    }
+
+    /* Warung Kopi Verdict Selector */
+    .persona-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .persona-card {
+      border: var(--ink-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      background: var(--surface-container-low);
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+
+    .persona-card:hover {
+      background: var(--surface-container);
+    }
+
+    .persona-card.is-selected {
+      background: var(--primary-container);
+      border-radius: var(--leaf-mirror);
+    }
+
+    /* Scroll reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(14px);
+      transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out);
+    }
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Details / Progressive Disclosure */
+    details.note-drawer {
+      border: var(--ink-border);
+      border-radius: var(--rounded-lg);
+      background: var(--surface-container-low);
+      padding: var(--space-md) var(--space-lg);
+    }
+
+    details.note-drawer summary {
+      cursor: pointer;
+      font-weight: 600;
+      color: var(--primary);
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 44px;
+    }
+
+    details.note-drawer summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .footer-sources {
+      border-top: var(--ink-border);
+      padding: var(--space-xl) 0 var(--space-2xl) 0;
+      font-size: 0.9rem;
+      color: var(--on-surface-variant);
+    }
+
+    .source-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-sm) var(--space-lg);
+      padding-left: var(--space-lg);
+      margin: var(--space-md) 0 0 0;
+    }
+
+    /* Mobile adaptations */
+    @media (max-width: 900px) {
+      .asymmetric-split,
+      .asymmetric-split-reverse {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md);
+        gap: var(--space-xl);
+      }
+      .title-block {
+        padding-top: 6.5rem;
+      }
+      .title-block-inner {
+        padding-inline-end: 0;
+      }
+      .ob-row {
+        grid-template-columns: 5.5rem minmax(0, 1fr) 5.5rem;
+        font-size: 0.78rem;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .reveal {
+        opacity: 1;
+        transform: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page-grid">
+
+    <!-- HERO / OPENING TITLE BLOCK -->
+    <header class="title-block">
+      <div class="title-block-inner">
+        <div class="meta-bar">
+          <span class="stamp-label">Edisi Warung Kopi</span>
+          <span class="chip">Bedah Logika Pasar</span>
+        </div>
+        <h1 class="display-title">Ngopi Dulu, Baru Bicara <span class="accent-word">HODL</span></h1>
+        <p class="north-star-line">
+          Benarkah Bitcoin adalah aset yang tepat untuk <em>long-term HODL &amp; never sell</em>?
+          Mari bedah 7 mekanika pasar di balik harganya—santai seperti ngobrol di warkop, tapi pakai data dan logika pasar yang jujur.
+        </p>
+        <p class="prose">
+          Pesan kopi dulu, bro. Di meja ini kita nggak jualan sinyal, nggak juga ikut-ikutan membenci kripto.
+          Masalahnya, banyak pendatang baru menelan mentah-mentah doktrin <strong>“beli saja terus, jangan pernah jual, jangan lihat grafik”</strong> tanpa pernah bertanya:
+          bagaimana sebenarnya harga Bitcoin terbentuk di layar, siapa yang menampung uang kita saat beli di pucuk, dan kalau nanti menyentuh $1 juta, berapa banyak dari kita yang benar-benar bisa mencairkannya?
+        </p>
+      </div>
+
+      <nav class="chapter-nav" aria-label="Navigasi bab pembahasan">
+        <a class="pill-link active" href="#bab-dogma">01. Dogma 2017</a>
+        <a class="pill-link" href="#bab-wallstreet">02. Paper BTC</a>
+        <a class="pill-link" href="#bab-siklus">03. Diminishing Return</a>
+        <a class="pill-link" href="#bab-ilusi">04–05. Ilusi &amp; Multiplier</a>
+        <a class="pill-link" href="#bab-satujuta">06. Pintu Keluar $1 Juta</a>
+        <a class="pill-link" href="#bab-kesimpulan">07. Greater Fool &amp; Vonis</a>
+      </nav>
+
+      <!-- 3 Key Figures in Alternating Leaf Cards -->
+      <div class="leaf-row">
+        <article class="leaf">
+          <div>
+            <p class="kicker">Sinyal 01 · Efek Ukuran Pasar</p>
+            <p class="leaf-figure">17× → &lt;2×</p>
+          </div>
+          <p class="leaf-caption">
+            Kelipatan kenaikan dari puncak siklus sebelumnya terus mengecil tajam. Era 100× tinggal sejarah awal.
+          </p>
+        </article>
+
+        <article class="leaf">
+          <div>
+            <p class="kicker">Sinyal 02 · Harga Harian</p>
+            <p class="leaf-figure">Paper BTC</p>
+          </div>
+          <p class="leaf-caption">
+            Harga jangka pendek-menengah lebih sering digerakkan derivatif, ETF, dan liquidasi berantai—bukan cuma 21 juta koin spot.
+          </p>
+        </article>
+
+        <article class="leaf">
+          <div>
+            <p class="kicker">Sinyal 03 · Realisasi Kekayaan</p>
+            <p class="leaf-figure">Order Book</p>
+          </div>
+          <p class="leaf-caption">
+            Angka hijau di portofolio adalah valuasi di atas kertas. Saat semua berebut jual, <em>slippage</em> memangkas nilainya seketika.
+          </p>
+        </article>
+      </div>
+    </header>
+
+    <!-- BAB 01: DOGMA & PERBEDAAN ERA + POV 1 -->
+    <section id="bab-dogma" class="story-section reveal">
+      <div>
+        <span class="stamp-label">Bab 01 · Reality Check &amp; Siapa yang Untung</span>
+        <h2 class="section-title">Holder Pra-2017 dan Pasca-2017 Hidup di <span class="accent-word">Planet</span> Berbeda</h2>
+        <p class="prose">
+          Pernah dengar kalimat sakti: <em>“Gue aja dari dulu nggak pernah jual, santai aja tuh!”</em>?
+          Di warung kopi, kalimat begini terdengar keren—sampai kita cek di harga berapa dia dulu masuk.
+          Antara pemegang Bitcoin sebelum 2017 dan gelombang ritel setelah 2017, struktur modal, mental, dan bantalan risikonya bagaikan langit dan bumi.
+        </p>
+      </div>
+
+      <div class="asymmetric-split">
+        <div class="leaf-cream">
+          <p class="kicker">Bandingkan Posisi Startnya</p>
+          <h3 class="subhead">Kenapa “Never Sell” Mudah Diucapkan Orang Lama?</h3>
+          <div class="table-scroll">
+            <table class="moderne-table">
+              <thead>
+                <tr>
+                  <th>Dimensi</th>
+                  <th>Pra-2017 (Early Era)</th>
+                  <th>Pasca-2017 (Modern Era)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Harga Modal</strong></td>
+                  <td>$10 – $1.000</td>
+                  <td>$15.000 – $120.000+</td>
+                </tr>
+                <tr class="row-highlight">
+                  <td><strong>Bantalan Rugi</strong></td>
+                  <td>Turun 80% pun masih untung ribuan persen</td>
+                  <td>Turun 50% langsung merah pekat</td>
+                </tr>
+                <tr>
+                  <td><strong>Lawan Main</strong></td>
+                  <td>Sesama ritel, miner awal, hobiis teknologi</td>
+                  <td>Wall Street, algoritma market maker, ETF</td>
+                </tr>
+                <tr>
+                  <td><strong>Realita “Never Sell”</strong></td>
+                  <td>Sering kali modal awal sudah ditarik; sisanya koin gratis</td>
+                  <td>Uang hasil kerja keras masih nyangkut penuh di risiko</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div>
+          <blockquote class="quote-warkop">
+            “Kalau ritel dilarang lihat grafik, dilarang baca siklus, dan disuruh DCA terus tanpa pernah jual… siapa sebenarnya yang paling senang?”
+          </blockquote>
+          <p class="prose">
+            Ini bagian yang jarang dibahas di grup komunitas. Ketika jutaan orang didoktrin bahwa <em>chart adalah manipulasi</em> dan <em>analisis siklus itu kerjaan penjudi</em>,
+            mereka berubah menjadi <strong>pembeli pasif yang tidak sensitif terhadap harga</strong>. Mau harga di pucuk euphoria sekalipun, mereka tetap rutin menyetor uang segar dan menahan koinnya agar tidak dijual.
+          </p>
+          <p class="prose">
+            Klik tiap aktor pasar di bawah ini untuk melihat apa yang terjadi di balik layar saat ritel kompak memegang teguh dogma <em>HODL &amp; never sell</em>:
+          </p>
+
+          <div class="actor-tabs" role="tablist" aria-label="Aktor Pasar yang Diuntungkan">
+            <button type="button" role="tab" aria-selected="true" class="actor-btn is-active" onclick="selectActor('whales', this)">
+              <span class="kicker">Aktor 01</span>
+              <strong>Early Whales (Pra-2017)</strong>
+            </button>
+            <button type="button" role="tab" aria-selected="false" class="actor-btn" onclick="selectActor('miners', this)">
+              <span class="kicker">Aktor 02</span>
+              <strong>Miners &amp; Industri</strong>
+            </button>
+            <button type="button" role="tab" aria-selected="false" class="actor-btn" onclick="selectActor('wallstreet', this)">
+              <span class="kicker">Aktor 03</span>
+              <strong>Exchange &amp; Market Maker</strong>
+            </button>
+          </div>
+
+          <div id="actor-detail-panel" class="actor-detail-box" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BAB 02: PAPER BTC & LIQUIDASI -->
+    <section id="bab-wallstreet" class="story-section reveal">
+      <div>
+        <span class="stamp-label">Bab 02 · Cara Wall Street Menggerakkan Harga</span>
+        <h2 class="section-title">Bukan Cuma 21 Juta Koin: Kenalan dengan <span class="accent-word">Paper</span> BTC</h2>
+        <p class="prose">
+          Banyak yang mengira harga Bitcoin murni soal kelangkaan: <em>“Cuma ada 21 juta koin, jadi harga pasti terus naik.”</em>
+          Logika itu berlaku di dunia ideal kalau transaksi cuma terjadi antar dompet on-chain. Kenyataannya, begitu Wall Street dan bursa derivatif masuk,
+          terciptalah apa yang disebut <strong>Paper BTC</strong>—kontrak berjangka (<em>futures</em>), perpetual swap, opsi, hingga instrumen berbasis kertas lainnya yang mewakili eksposur harga Bitcoin tanpa perlu memindahkan koin fisik di blockchain.
+        </p>
+      </div>
+
+      <div class="sim-wrapper chart-card">
+        <div class="chart-header">
+          <div>
+            <h3 class="chart-title">Simulasi Pasar Derivatif: Mengapa Harga Bisa Dibanting Tanpa Jual Spot?</h3>
+            <p class="chart-sub">
+              Geser skenario untuk melihat bagaimana tumpukan <em>Open Interest</em> (kontrak Paper BTC) memicu efek domino liquidasi berantai.
+            </p>
+          </div>
+          <div class="btn-group">
+            <button type="button" class="btn btn-toggle is-active" id="btn-liq-normal" onclick="setLiqScenario('normal', this)">Pasar Tenang</button>
+            <button type="button" class="btn btn-toggle" id="btn-liq-long" onclick="setLiqScenario('longSqueeze', this)">Over-Leveraged Long (Long Squeeze)</button>
+            <button type="button" class="btn btn-toggle" id="btn-liq-short" onclick="setLiqScenario('shortSqueeze', this)">Short Squeeze</button>
+          </div>
+        </div>
+
+        <div class="sim-grid">
+          <div class="control-stack">
+            <div class="stat-pair">
+              <div class="mini-stat is-teal">
+                <span class="kicker">Rasio Paper vs Spot</span>
+                <p id="liq-ratio-val" class="mini-stat-val">1.8 : 1</p>
+              </div>
+              <div id="liq-impact-box" class="mini-stat is-mustard">
+                <span class="kicker">Efek ke Harga Spot</span>
+                <p id="liq-impact-val" class="mini-stat-val">Stabil</p>
+              </div>
+            </div>
+
+            <div class="leaf-sand">
+              <p class="kicker">Catatan Mekanika Pasar</p>
+              <p id="liq-explanation" class="prose" style="margin:0; font-size:0.95rem;"></p>
+            </div>
+          </div>
+
+          <div>
+            <svg id="liq-svg" class="svg-stage" viewBox="0 0 640 280" role="img" aria-label="Diagram perbandingan volume Paper BTC terhadap koin spot dan mekanisme liquidasi"></svg>
+            <div class="legend-inline">
+              <span class="legend-item"><span class="swatch swatch-teal"></span> Koin Spot Likuid di Bursa</span>
+              <span class="legend-item"><span class="swatch swatch-orange"></span> Kontrak Paper BTC (Futures &amp; Perpetuals)</span>
+              <span class="legend-item"><span class="swatch swatch-mustard"></span> Zona Perburuan Liquidasi</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BAB 03: DIMINISHING RETURNS & POTENSI GAIN -->
+    <section id="bab-siklus" class="story-section reveal">
+      <div>
+        <span class="stamp-label">Bab 03 · Matematika Siklus &amp; Potensi Bottom</span>
+        <h2 class="section-title">Hukum Angka Besar: Keuntungan Makin Tipis, <span class="accent-word">Risiko</span> Tetap Dalam</h2>
+        <p class="prose">
+          Waktu kapitalisasi pasar Bitcoin masih seukuran warung kelontong, uang masuk beberapa ratus juta dolar saja sudah cukup membuat harganya terbang puluhan kali lipat.
+          Sekarang, saat nilainya sudah triliunan dolar, hukum matematika tidak bisa ditipu: semakin besar ukuran kolamnya, semakin banyak ember uang baru yang dibutuhkan hanya untuk menaikkan airnya sedikit saja.
+        </p>
+      </div>
+
+      <div class="chart-card">
+        <div class="chart-header">
+          <div>
+            <h3 class="chart-title">Jejak Diminishing Returns Bitcoin Antar Siklus</h3>
+            <p class="chart-sub">
+              Bandingkan kelipatan kenaikan dari puncak siklus sebelumnya (<em>Last Top</em>) vs kenaikan dari dasar beruang (<em>Cycle Bottom</em>), dan perhatikan seberapa dalam koreksi bear market-nya.
+            </p>
+          </div>
+          <div class="btn-group">
+            <button type="button" class="btn btn-toggle is-active" id="btn-cycle-top" onclick="setCycleMode('fromTop', this)">Gain dari Last Top</button>
+            <button type="button" class="btn btn-toggle" id="btn-cycle-bottom" onclick="setCycleMode('fromBottom', this)">Gain dari Bottom</button>
+            <button type="button" class="btn btn-toggle" id="btn-cycle-dd" onclick="setCycleMode('drawdown', this)">Kedalaman Bear Market</button>
+          </div>
+        </div>
+
+        <svg id="cycle-svg" class="svg-stage" viewBox="0 0 760 310" role="img" aria-label="Grafik batang perbandingan return antar siklus Bitcoin dari 2013 hingga 2025"></svg>
+
+        <div class="leaf-row" style="margin-top: var(--space-md);">
+          <div class="mini-stat is-mustard">
+            <span class="kicker">2013 → 2017 ($1.150 ke $19.800)</span>
+            <p class="mini-stat-val">~17,2× dari Top</p>
+            <p class="chart-sub">Drawdown setelahnya: sekitar -84% (ke ~$3.200)</p>
+          </div>
+          <div class="mini-stat is-teal">
+            <span class="kicker">2017 → 2021 ($19.800 ke $69.000)</span>
+            <p class="mini-stat-val">~3,5× dari Top</p>
+            <p class="chart-sub">Drawdown setelahnya: sekitar -77% (ke ~$15.500)</p>
+          </div>
+          <div class="mini-stat is-alert">
+            <span class="kicker">2021 → 2024/25 ($69.000 ke ~$120K)</span>
+            <p class="mini-stat-val">~1,7× – 1,8× dari Top</p>
+            <p class="chart-sub">Rasio untung vs risiko jatuh makin sempit jika beli tanpa strategi</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BAB 04 & 05: THE PRICE ILLUSION, CRYPTO MULTIPLIER & POV 2 -->
+    <section id="bab-ilusi" class="story-section reveal">
+      <div>
+        <span class="stamp-label">Bab 04 &amp; 05 · Ilusi Harga, Multiplier &amp; Kasus DCA Pahit</span>
+        <h2 class="section-title">Kalau DCA di Pucuk lalu Jual di $40K, <span class="accent-word">Uangnya</span> Lari ke Mana?</h2>
+        <p class="prose">
+          Di layar aplikasi, melihat angka <strong>Market Cap $2 Triliun</strong> terasa seperti ada brankas raksasa berisi uang tunai $2 Triliun di belakang Bitcoin.
+          Padahal, harga di layar hanyalah <strong>harga transaksi terakhir di pinggir order book</strong> (<em>the price illusion</em>).
+          Karena tidak semua koin diperdagangkan setiap detik, satu dolar uang segar yang masuk bisa mengerek market cap berkali-kali lipat—inilah <strong>Crypto Multiplier</strong>.
+        </p>
+        <p class="prose">
+          Masalahnya, mesin pengganda ini bekerja dua arah. Dan pertanyaan paling menohok di warung kopi adalah:
+          <strong>kalau seseorang rutin DCA dari harga $100K, $110K, $120K, $90K, $80K—lalu hari ini terpaksa menjual demi kebutuhan darurat saat valuasinya di $40K—kemana perginya 60% uangnya?</strong>
+          Coba otak-atik dua lab interaktif di bawah ini untuk melihat jawabannya dengan mata kepala sendiri.
+        </p>
+      </div>
+
+      <!-- Lab 1: Simulator DCA Pahit (POV 2) -->
+      <div class="sim-wrapper chart-card">
+        <div class="chart-header">
+          <div>
+            <h3 class="chart-title">Lab A: Jejak Uang Kasus DCA $100K → $120K → Terpaksa Jual di $40K</h3>
+            <p class="chart-sub">
+              Sesuaikan besar setoran per tahap DCA dan harga jual darurat untuk melihat ke mana larinya selisih uang fiat yang “hilang”.
+            </p>
+          </div>
+          <button type="button" class="btn btn-tertiary" onclick="resetDcaDefaults()">Reset ke Skenario Awal</button>
+        </div>
+
+        <div class="sim-grid">
+          <div class="control-stack">
+            <div class="field-group">
+              <label class="field-label" for="dca-chunk-slider">
+                <span>Setoran per Tahap DCA (5× Beli: $100K, $110K, $120K, $90K, $80K)</span>
+                <span id="dca-chunk-readout" class="field-value-readout">$1.000</span>
+              </label>
+              <input type="range" id="dca-chunk-slider" min="200" max="10000" step="200" value="1000" oninput="syncDcaChunkSlider(this.value)">
+            </div>
+
+            <div class="field-group">
+              <label class="field-label" for="dca-chunk-input">
+                <span>Atau ketik manual nominal per tahap ($)</span>
+              </label>
+              <input type="number" id="dca-chunk-input" class="pill-input" min="100" max="100000" step="100" value="1000" oninput="syncDcaChunkInput(this.value)">
+            </div>
+
+            <div class="field-group">
+              <label class="field-label" for="dca-exit-slider">
+                <span>Harga Pasar Saat Terpaksa Jual Darurat</span>
+                <span id="dca-exit-readout" class="field-value-readout">$40.000</span>
+              </label>
+              <input type="range" id="dca-exit-slider" min="20000" max="140000" step="5000" value="40000" oninput="updateDcaSim(this.value)">
+            </div>
+
+            <div class="stat-pair">
+              <div class="mini-stat">
+                <span class="kicker">Total Modal Disetor</span>
+                <p id="dca-total-in" class="mini-stat-val">$5.000</p>
+              </div>
+              <div class="mini-stat is-alert">
+                <span class="kicker">Uang Cair Saat Jual</span>
+                <p id="dca-total-out" class="mini-stat-val is-danger">$2.047</p>
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <p class="kicker">Distribusi Realita: Uangnya Tidak Menguap, Tapi Pindah Kantong</p>
+            <div id="dca-result-summary" class="leaf-sand" style="margin-bottom: var(--space-md);"></div>
+            <div id="dca-flow-buckets" class="flow-buckets"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Lab 2: Crypto Multiplier & Liquidity Cycle -->
+      <div class="sim-wrapper chart-card">
+        <div class="chart-header">
+          <div>
+            <h3 class="chart-title">Lab B: Crypto Multiplier — Mesin Pengganda Dua Arah</h3>
+            <p class="chart-sub">
+              Geser arus modal bersih (<em>Net Fiat Flow</em>) ke kiri (keluar) atau ke kanan (masuk). Perhatikan kenapa bull &amp; bear market jauh lebih dekat hubungannya dengan siklus likuiditas daripada sekadar dongeng halving.
+            </p>
+          </div>
+        </div>
+
+        <div class="sim-grid">
+          <div class="control-stack">
+            <div class="field-group">
+              <label class="field-label" for="mult-flow-slider">
+                <span>Arus Modal Bersih Masuk / Keluar</span>
+                <span id="mult-flow-readout" class="field-value-readout">+$10 Miliar</span>
+              </label>
+              <input type="range" id="mult-flow-slider" min="-30" max="30" step="2" value="10" oninput="updateMultiplierSim()">
+            </div>
+
+            <div class="field-group">
+              <label class="field-label" for="mult-factor-slider">
+                <span>Faktor Pengganda Order Book (Ketipisan Likuiditas)</span>
+                <span id="mult-factor-readout" class="field-value-readout">8×</span>
+              </label>
+              <input type="range" id="mult-factor-slider" min="3" max="15" step="1" value="8" oninput="updateMultiplierSim()">
+            </div>
+
+            <div class="stat-pair">
+              <div class="mini-stat is-teal">
+                <span class="kicker">Perubahan Market Cap</span>
+                <p id="mult-mcap-delta" class="mini-stat-val">+$80 Miliar</p>
+              </div>
+              <div class="mini-stat is-mustard">
+                <span class="kicker">Selisih Ilusi di Layar</span>
+                <p id="mult-illusion-gap" class="mini-stat-val">$70 Miliar</p>
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <svg id="mult-svg" class="svg-stage" viewBox="0 0 640 250" role="img" aria-label="Visualisasi perbedaan antara modal bersih yang masuk dan perubahan Market Cap akibat Crypto Multiplier"></svg>
+            <p id="mult-commentary" class="prose" style="margin-top: var(--space-sm); font-size: 0.95rem;"></p>
+          </div>
+        </div>
+
+        <details class="note-drawer" style="margin-top: var(--space-md);">
+          <summary>
+            <span>Catatan Kritis: Soal “1 BTC = 1 BTC” dan Ironi Fractional Reserve</span>
+            <span class="chip chip-sage">Buka Catatan</span>
+          </summary>
+          <div style="padding-top: var(--space-sm);">
+            <p class="prose">
+              Jawaban standar yang sering dilempar saat rugi DCA adalah: <em>“Yang masih mengukur Bitcoin pakai standar fiat berarti belum paham—1 BTC tetap 1 BTC.”</em>
+              Secara filosofis itu terdengar puitis, tapi di dunia nyata tagihan listrik, biaya rumah sakit, dan cicilan masih ditagih dalam rupiah atau dolar.
+              Lebih ironis lagi: banyak pendukung fanatik sering mengejek sistem perbankan tradisional soal <em>fractional reserve banking</em> (uang kertas yang cadangan riilnya cuma sebagian kecil).
+              Padahal di pasar kripto modern, kombinasi <strong>Paper BTC + Crypto Multiplier</strong> menciptakan ilusi yang mirip: total valuasi triliunan dolar di layar sama sekali tidak didukung cadangan uang tunai sebesar itu di order book!
+            </p>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <!-- BAB 06: LOGIKA $1 JUTA, SLIPPAGE & BANK RUN (SOURCE 06 + POV 3) -->
+    <section id="bab-satujuta" class="story-section reveal">
+      <div>
+        <span class="stamp-label">Bab 06 · Skenario $1.000.000 &amp; Efek Bank Run</span>
+        <h2 class="section-title">Kalau Bitcoin Tembus $1 Juta, Siapa yang Benar-Benar Bisa <span class="accent-word">Jual</span> di Sana?</h2>
+        <p class="prose">
+          Bayangkan hari itu akhirnya datang: di layar bursa, harga Bitcoin menyentuh <strong>$1.000.000 per koin</strong>.
+          Jutaan holder jangka panjang yang bertahun-tahun menahan diri—bermimpi beli rumah, melunasi utang, atau pensiun dini—akhirnya menekan tombol <em>Sell</em> untuk merealisasikan kekayaan mereka.
+        </p>
+        <p class="prose">
+          Pertanyaan logisnya: <strong>berapa banyak orang yang bisa menjual Bitcoin-nya di harga $1.000.000?</strong>
+          Jawabannya: hanya segelintir orang paling cepat! Begitu antrean beli (<em>bid</em>) di $1 juta habis tersapu, order jual berikutnya otomatis meluncur ke antrean pembeli di bawahnya—inilah <strong>slippage</strong>.
+          Uji sendiri efek “Bank Run” versi order book di simulator berikut.
+        </p>
+      </div>
+
+      <div class="sim-wrapper chart-card">
+        <div class="chart-header">
+          <div>
+            <h3 class="chart-title">Simulator Pintu Keluar $1 Juta: Uji Slippage &amp; Kedalaman Order Book</h3>
+            <p class="chart-sub">
+              Pilih skenario berapa banyak BTC yang serentak dilepas ke pasar oleh holder yang ingin mencairkan mimpi $1.000.000.
+            </p>
+          </div>
+        </div>
+
+        <div class="sim-grid">
+          <div class="control-stack">
+            <div class="field-group">
+              <label class="field-label" for="ob-sell-slider">
+                <span>Volume Jual Serentak di Pasar Spot</span>
+                <span id="ob-sell-readout" class="field-value-readout">5.000 BTC</span>
+              </label>
+              <input type="range" id="ob-sell-slider" min="200" max="60000" step="200" value="5000" oninput="updateOrderBookSim(this.value)">
+            </div>
+
+            <div class="btn-group">
+              <button type="button" class="btn btn-tertiary" onclick="setSellPreset(400)">1 Penjual Awal (400 BTC)</button>
+              <button type="button" class="btn btn-tertiary" onclick="setSellPreset(8000)">Gelombang Take Profit (8.000 BTC)</button>
+              <button type="button" class="btn btn-secondary" onclick="setSellPreset(45000)">Kepanikan Massal (45.000 BTC)</button>
+            </div>
+
+            <div class="stat-pair">
+              <div class="mini-stat is-mustard">
+                <span class="kicker">Harga Rata-Rata Terjual</span>
+                <p id="ob-avg-price" class="mini-stat-val">$832.000</p>
+              </div>
+              <div class="mini-stat is-alert">
+                <span class="kicker">Harga Jatuh Ke Level</span>
+                <p id="ob-last-price" class="mini-stat-val is-danger">$600.000</p>
+              </div>
+            </div>
+
+            <div class="stat-pair">
+              <div class="mini-stat is-teal">
+                <span class="kicker">Porsi Dapat Harga $1 Juta</span>
+                <p id="ob-pct-1m" class="mini-stat-val is-teal">10%</p>
+              </div>
+              <div class="mini-stat">
+                <span class="kicker">Slippage dari Puncak</span>
+                <p id="ob-slippage" class="mini-stat-val is-danger">-16,8%</p>
+              </div>
+            </div>
+
+            <div class="leaf-sand">
+              <p class="kicker">Apa Bedanya dengan Bank Run?</p>
+              <p id="ob-bankrun-note" class="prose" style="margin:0; font-size:0.95rem;"></p>
+            </div>
+          </div>
+
+          <div>
+            <p class="kicker">Tangga Antrean Pembeli Nyata (Bid Depth Order Book)</p>
+            <div id="ob-ladder" class="orderbook-ladder" aria-live="polite"></div>
+            <p class="chart-sub" style="margin-top: var(--space-sm);">
+              Ilustrasi kedalaman order book agregat: batang teal = bid masih utuh; mustard = level harga saat ini; oranye = bid sudah habis tersapu aksi jual.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BAB 07: GREATER FOOL, EMAS & KESIMPULAN SEIMBANG -->
+    <section id="bab-kesimpulan" class="story-section reveal">
+      <div>
+        <span class="stamp-label">Bab 07 · Emas, Greater Fool Theory &amp; Sikap Waras</span>
+        <h2 class="section-title">Antara Aset Produktif, Emas, dan <span class="accent-word">Greater</span> Fool Theory</h2>
+        <p class="prose">
+          Terakhir, mari letakkan Bitcoin di samping emas dan aset produktif (saham bisnis atau properti sewaan) di atas meja yang sama.
+          Kenapa ekonomi klasik sering menyinggung <strong>Greater Fool Theory</strong> saat membahas aset tanpa arus kas?
+          Karena jika suatu aset tidak menghasilkan uang sewa, tidak membagikan dividen laba, dan tidak punya penggunaan industri besar, maka keuntungan investor hanya bisa datang dari satu sumber:
+          <strong>ada pembeli berikutnya yang bersedia membayar lebih mahal dari kita</strong>.
+        </p>
+      </div>
+
+      <div class="leaf-cream">
+        <div class="table-scroll">
+          <table class="moderne-table">
+            <thead>
+              <tr>
+                <th>Karakteristik Aset</th>
+                <th>Saham / Bisnis Produktif</th>
+                <th>Emas Fisik</th>
+                <th>Bitcoin (BTC)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Sumber Arus Kas</strong></td>
+                <td>Laba usaha &amp; dividen</td>
+                <td>Tidak ada</td>
+                <td>Tidak ada</td>
+              </tr>
+              <tr>
+                <td><strong>Permintaan Non-Spekulatif</strong></td>
+                <td>Produk/jasa dipakai konsumen</td>
+                <td>Perhiasan, elektronik, bank sentral</td>
+                <td>Terbatas pada transfer lintas batas / niche</td>
+              </tr>
+              <tr class="row-highlight">
+                <td><strong>Sumber Kenaikan Harga</strong></td>
+                <td>Pertumbuhan laba + valuasi</td>
+                <td>Pelindung inflasi + permintaan fisik</td>
+                <td>Arus modal baru masuk lebih besar dari yang keluar</td>
+              </tr>
+              <tr>
+                <td><strong>Risiko “Never Sell”</strong></td>
+                <td>Tetap panen dividen tanpa jual saham</td>
+                <td>Volatilitas rendah, mudah digadai/jual bertahap</td>
+                <td>Nol arus kas; tanpa jual, keuntungan selamanya hanya di atas kertas</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div>
+        <h3 class="subhead">Jadi, setelah kopi kita tinggal ampas: tepatkah Bitcoin untuk Long-Term HODL &amp; Never Sell?</h3>
+        <p class="prose">
+          Pilih posisi atau cara pandang di bawah ini untuk melihat rangkuman logis yang sesuai dengan realita pasar:
+        </p>
+
+        <div class="persona-grid" role="group" aria-label="Pilih gaya strategi Bitcoin">
+          <button type="button" class="persona-card is-selected" onclick="selectVerdict('dogma', this)">
+            <span class="kicker">Sikap 01</span>
+            <strong>“HODL Never Sell &amp; Tutup Mata”</strong>
+            <span class="chart-sub">Tidak pernah take profit, anti lihat chart.</span>
+          </button>
+
+          <button type="button" class="persona-card" onclick="selectVerdict('skeptis', this)">
+            <span class="kicker">Sikap 02</span>
+            <strong>“Anti Total — Bitcoin Pasti Nol”</strong>
+            <span class="chart-sub">Menolak melihat permintaan institusi &amp; efek jaringan.</span>
+          </button>
+
+          <button type="button" class="persona-card" onclick="selectVerdict('realistis', this)">
+            <span class="kicker">Sikap 03</span>
+            <strong>“Sadar Siklus, Sadar Likuiditas”</strong>
+            <span class="chart-sub">Memahami Bitcoin sebagai aset spekulatif-siklikal, bukan agama.</span>
+          </button>
+        </div>
+
+        <div id="verdict-output" class="leaf" style="margin-top: var(--space-lg);" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- FOOTER / SUMBER -->
+    <footer class="footer-sources">
+      <p class="kicker">Peta Gagasan &amp; Bahan Bacaan</p>
+      <p style="margin: 0;">
+        Seluruh rangkaian analisis dan simulasi di halaman ini disarikan secara logis dari tujuh pilar pembahasan pasar Bitcoin:
+      </p>
+      <ol class="source-list">
+        <li><em>Bitcoin Reality Check</em> — Perbedaan struktur holder pra-2017 vs pasca-2017 &amp; bias doktrin HODL.</li>
+        <li><em>How Wall Street Moves Bitcoin</em> — Peran Paper BTC (derivatif/ETF) dan mesin liquidasi berantai.</li>
+        <li><em>Potensi Bottom Di Balik Siklus Bitcoin</em> — Diminishing returns dari puncak sebelumnya &amp; risiko drawdown.</li>
+        <li><em>The Price Illusion</em> — Mekanisme pembentukan harga di pinggir order book vs ilusi Market Cap.</li>
+        <li><em>Crypto Multiplier Theory</em> — Efek pengganda arus modal fiat terhadap kapitalisasi pasar dua arah.</li>
+        <li><em>Logika Pasar Bitcoin 1 Juta Dollar</em> — Realita slippage, bid depth, dan analogi bank run saat realisasi profit.</li>
+        <li><em>Bitcoin, Gold, and the Greater Fool</em> — Evaluasi aset tanpa arus kas dan perbandingan struktural dengan emas.</li>
+      </ol>
+      <p style="margin-top: var(--space-md); font-size: 0.85rem;">
+        Catatan: Angka simulasi pada lab order book dan distribusi arus uang adalah model edukatif untuk memvisualisasikan mekanika pasar, bukan nasihat keuangan pribadi.
+      </p>
+    </footer>
+
+  </main>
+
+  <script>
+    /* ============================================================
+       DATA & STATE (all strings in backtick literals)
+       ============================================================ */
+    const ACTOR_DATA = {
+      whales: {
+        title: `Early Whales (Holder Pra-2017)`,
+        summary: `Bagi pemegang koin dari harga $50 atau $500, ritel baru yang pantang menjual dan terus menyetor DCA di harga $80K–$120K adalah mimpi terindah. Whales bisa melakukan distribusi (menjual bertahap) ke uang segar ritel tanpa membuat harga langsung ambruk seketika.`,
+        benefit: `Mendapat Exit Liquidity stabil di harga tinggi`
+      },
+      miners: {
+        title: `Miners &amp; Infrastruktur Industri`,
+        summary: `Penambang Bitcoin tidak membayar tagihan listrik megawatt, sewa gudang, dan mesin ASIC pakai Bitcoin—mereka membayarnya pakai uang fiat! Maka miners secara struktural adalah penjual rutin setiap bulan. Doktrin HODL ritel membantu menyerap tekanan jual rutin dari para penambang.`,
+        benefit: `Biaya operasional fiat tertutup oleh pembelian ritel`
+      },
+      wallstreet: {
+        title: `Exchange, Market Maker &amp; Wall Street`,
+        summary: `Bursa dan market maker hidup dari volume transaksi, spread, dan funding rate derivatif. Saat ritel percaya chart itu haram dan masuk tanpa manajemen risiko, volatilitas dua arah tetap menghasilkan biaya komisi dan keuntungan liquidasi bagi bandar pasar.`,
+        benefit: `Untung di pasar naik maupun turun tanpa peduli ideologi`
+      }
+    };
+
+    const LIQ_SCENARIOS = {
+      normal: {
+        ratio: `1.8 : 1`,
+        spotEffect: `Stabil`,
+        alert: false,
+        paperPct: 64,
+        spotPct: 36,
+        liqZone: false,
+        desc: `Di hari biasa, kontrak derivatif (Paper BTC) tetap lebih besar daripada volume koin spot yang benar-benar berpindah tangan. Namun karena leverage masih moderat, harga spot bergerak wajar mengikuti arus beli-jual normal.`
+      },
+      longSqueeze: {
+        ratio: `5.4 : 1`,
+        spotEffect: `Anjlok Tajam`,
+        alert: true,
+        paperPct: 84,
+        spotPct: 16,
+        liqZone: `long`,
+        desc: `Ritel ramai-ramai buka posisi Long pakai leverage karena yakin “pasti tembus rekor”. Market maker tinggal menekan harga sedikit di pasar futures; posisi Long ter-liquidasi paksa (terjual otomatis di pasar), memicu efek domino kejatuhan harga spot dalam hitungan menit tanpa perlu ada whale spot yang menjual habis koinnya!`
+      },
+      shortSqueeze: {
+        ratio: `4.7 : 1`,
+        spotEffect: `Terbang Palsu`,
+        alert: false,
+        paperPct: 82,
+        spotPct: 18,
+        liqZone: `short`,
+        desc: `Sebaliknya, saat terlalu banyak orang pasang posisi Short, lonjakan harga cepat memaksa mereka menutup posisi (beli paksa). Harga melonjak drastis karena liquidasi kontrak kertas, lalu sering kali kempes lagi setelah bahan bakar short-nya habis.`
+      }
+    };
+
+    const CYCLE_DATA = {
+      fromTop: {
+        unit: `× dari Top Lama`,
+        yMax: 18,
+        color: `var(--data-1)`,
+        items: [
+          { label: `2013 → 2017`, value: 17.2, note: `$1.15K ke $19.8K` },
+          { label: `2017 → 2021`, value: 3.5, note: `$19.8K ke $69K` },
+          { label: `2021 → 2025`, value: 1.75, note: `$69K ke ~$121K` },
+          { label: `Proyeksi Berikutnya?`, value: 1.35, note: `Jika tren menyusut berlanjut`, isProjected: true }
+        ]
+      },
+      fromBottom: {
+        unit: `× dari Bottom`,
+        yMax: 110,
+        color: `var(--data-3)`,
+        items: [
+          { label: `Siklus 2017`, value: 99, note: `~$200 ke $19.8K` },
+          { label: `Siklus 2021`, value: 21.5, note: `~$3.2K ke $69K` },
+          { label: `Siklus 2025`, value: 7.8, note: `~$15.5K ke ~$121K` },
+          { label: `Proyeksi Berikutnya?`, value: 3.5, note: `Makin butuh modal raksasa`, isProjected: true }
+        ]
+      },
+      drawdown: {
+        unit: `% Koreksi`,
+        yMax: 100,
+        color: `var(--data-2)`,
+        items: [
+          { label: `Bear 2014`, value: 86, note: `$1.15K jatuh ke ~$160` },
+          { label: `Bear 2018`, value: 84, note: `$19.8K jatuh ke ~$3.2K` },
+          { label: `Bear 2022`, value: 77, note: `$69K jatuh ke ~$15.5K` },
+          { label: `Risiko Siklus Berikut`, value: 60, note: `Tetap dalam meski mengecil`, isProjected: true }
+        ]
+      }
+    };
+
+    const OB_LEVELS = [
+      { price: 1000000, label: `$1.000.000`, btcBid: 500 },
+      { price: 900000,  label: `$900.000`,   btcBid: 1800 },
+      { price: 750000,  label: `$750.000`,   btcBid: 3500 },
+      { price: 600000,  label: `$600.000`,   btcBid: 7500 },
+      { price: 450000,  label: `$450.000`,   btcBid: 13000 },
+      { price: 300000,  label: `$300.000`,   btcBid: 22000 },
+      { price: 180000,  label: `$180.000`,   btcBid: 40000 }
+    ];
+
+    const VERDICT_DATA = {
+      dogma: {
+        tag: `Risiko Tinggi: Jadi Exit Liquidity`,
+        title: `“HODL Never Sell” tanpa rencana adalah strategi yang paling memanjakan penjual lama.`,
+        body: `Jika kamu membeli dengan uang hasil kerja keras lalu menelan mentah-mentah larangan melihat grafik dan menolak pernah menjual, keuntunganmu hanya hidup sebagai piksel di layar. Tanpa target realisasi (take profit), kamu berisiko menahan aset melewati drawdown -60% hingga -80% saat likuiditas global menyusut—dan sangat rentan terpaksa menjual di harga murah ketika kebutuhan hidup mendesak.`
+      },
+      skeptis: {
+        tag: `Bias Sebaliknya: Mengabaikan Efek Jaringan`,
+        title: `Menganggap Bitcoin pasti nol besok pagi juga kurang presisi secara data.`,
+        body: `Meskipun tidak punya arus kas seperti saham dan sangat bergantung pada aliran modal baru, Bitcoin sudah membangun efek jaringan global, infrastruktur kustodian, dan jalur ETF Wall Street. Aset spekulatif dengan likuiditas global tetap bisa mengalami reli besar saat fase ekspansi likuiditas bank sentral—asal kita sadar sifat aslinya.`
+      },
+      realistis: {
+        tag: `Posisi Paling Waras di Meja Warkop`,
+        title: `Perlakukan Bitcoin sebagai aset siklikal berisiko tinggi, bukan agama “Never Sell”.`,
+        body: `Kunci bertahan bukan pada seberapa keras kita meneriakkan HODL, melainkan: (1) pakai uang dingin yang benar-benar siap hilang atau tertahan bertahun-tahun; (2) hormati siklus likuiditas &amp; pergerakan harga di grafik; (3) punya rencana ambil untung bertahap (rebalancing ke aset produktif atau kas) saat euforia—supaya kekayaan di atas kertas benar-benar berubah menjadi kehidupan yang lebih baik.`
+      }
+    };
+
+    /* ============================================================
+       FORMATTERS
+       ============================================================ */
+    function fmtUSD(val) {
+      const sign = val < 0 ? `-` : ``;
+      const abs = Math.abs(Math.round(val));
+      return `${sign}$${abs.toLocaleString(`id-ID`)}`;
+    }
+
+    /* ============================================================
+       BAB 01: ACTOR INTERACTION
+       ============================================================ */
+    function selectActor(key, btnEl) {
+      const buttons = document.querySelectorAll(`.actor-btn`);
+      buttons.forEach(function (b) {
+        b.classList.remove(`is-active`);
+        b.setAttribute(`aria-selected`, `false`);
+      });
+      if (btnEl) {
+        btnEl.classList.add(`is-active`);
+        btnEl.setAttribute(`aria-selected`, `true`);
+      }
+
+      const data = ACTOR_DATA[key] || ACTOR_DATA.whales;
+      const panel = document.getElementById(`actor-detail-panel`);
+      if (!panel) return;
+      panel.innerHTML = `
+        <p class="kicker">${data.benefit}</p>
+        <h4 class="subhead" style="margin-bottom: var(--space-xs);">${data.title}</h4>
+        <p class="prose" style="margin: 0;">${data.summary}</p>
+      `;
+    }
+
+    /* ============================================================
+       BAB 02: PAPER BTC & LIQUIDATION SVG
+       ============================================================ */
+    function setLiqScenario(key, btnEl) {
+      const btns = [`btn-liq-normal`, `btn-liq-long`, `btn-liq-short`];
+      btns.forEach(function (id) {
+        const el = document.getElementById(id);
+        if (el) el.classList.remove(`is-active`);
+      });
+      if (btnEl) btnEl.classList.add(`is-active`);
+
+      const sc = LIQ_SCENARIOS[key] || LIQ_SCENARIOS.normal;
+      const ratioEl = document.getElementById(`liq-ratio-val`);
+      const impactEl = document.getElementById(`liq-impact-val`);
+      const impactBox = document.getElementById(`liq-impact-box`);
+      const expEl = document.getElementById(`liq-explanation`);
+
+      if (ratioEl) ratioEl.textContent = sc.ratio;
+      if (impactEl) {
+        impactEl.textContent = sc.spotEffect;
+        impactEl.className = sc.alert ? `mini-stat-val is-danger` : `mini-stat-val`;
+      }
+      if (impactBox) {
+        impactBox.className = sc.alert ? `mini-stat is-alert` : `mini-stat is-mustard`;
+      }
+      if (expEl) expEl.textContent = sc.desc;
+
+      drawLiqSvg(sc);
+    }
+
+    function drawLiqSvg(sc) {
+      const svg = document.getElementById(`liq-svg`);
+      if (!svg) return;
+
+      const totalW = 540;
+      const spotW = Math.round((sc.spotPct / 100) * totalW);
+      const paperW = totalW - spotW;
+      const startX = 50;
+
+      const liqMarkup = sc.liqZone
+        ? `
+          <rect x="${startX + spotW + 40}" y="136" width="${Math.max(120, paperW - 80)}" height="82" rx="16" fill="var(--tertiary)" fill-opacity="0.45" stroke="var(--outline)" stroke-width="2" stroke-dasharray="5 4"/>
+          <text x="${startX + spotW + 56}" y="164" font-family="Lexend, sans-serif" font-size="13" font-weight="600" fill="var(--on-surface)">
+            ${sc.liqZone === `long` ? `Reaksi Berantai: Posisi Long Dilikuidasi Paksa` : `Reaksi Berantai: Posisi Short Terpaksa Beli Tutup`}
+          </text>
+          <text x="${startX + spotW + 56}" y="186" font-family="Lexend, sans-serif" font-size="12" fill="var(--on-surface-variant)">
+            ${sc.liqZone === `long` ? `Order jual otomatis menyapu spot → harga spot ikut terseret jatuh` : `Order beli paksa mengerek harga sesaat → rawan dibanting balik`}
+          </text>
+          <path d="M ${startX + spotW + 40} 177 L ${startX + spotW / 2} 177 L ${startX + spotW / 2} 112" fill="none" stroke="var(--secondary)" stroke-width="2.5" stroke-linecap="round"/>
+          <circle cx="${startX + spotW / 2}" cy="112" r="5" fill="var(--secondary)"/>
+        `
+        : `
+          <rect x="${startX}" y="142" width="${totalW}" height="68" rx="16" fill="var(--primary-container)" fill-opacity="0.6" stroke="var(--outline)" stroke-width="2"/>
+          <text x="${startX + 20}" y="172" font-family="Lexend, sans-serif" font-size="13" font-weight="600" fill="var(--on-surface)">
+            Leverage Terkendali: Harga bergerak lebih banyak mengikuti arus Spot
+          </text>
+          <text x="${startX + 20}" y="194" font-family="Lexend, sans-serif" font-size="12" fill="var(--on-surface-variant)">
+            Belum ada tumpukan likuidasi ekstrem yang memancing aksi sapu bersih market maker.
+          </text>
+        `;
+
+      svg.innerHTML = `
+        <text x="${startX}" y="32" font-family="Lexend, sans-serif" font-size="12" font-weight="600" fill="var(--on-surface-variant)">PORSI AKTIVITAS PENENTU HARGA HARIAN</text>
+        <rect x="${startX}" y="48" width="${spotW}" height="56" rx="12" fill="var(--data-1)" stroke="var(--outline)" stroke-width="2"/>
+        <rect x="${startX + spotW - 8}" y="48" width="${paperW + 8}" height="56" rx="12" fill="var(--data-2)" fill-opacity="0.88" stroke="var(--outline)" stroke-width="2" style="mix-blend-mode: multiply;"/>
+        <text x="${startX + 12}" y="81" font-family="Lexend, sans-serif" font-size="13" font-weight="600" fill="var(--on-primary)">Spot (${sc.spotPct}%)</text>
+        <text x="${startX + spotW + 18}" y="81" font-family="Lexend, sans-serif" font-size="13" font-weight="600" fill="var(--on-primary)">Paper BTC / Derivatif (${sc.paperPct}%)</text>
+        ${liqMarkup}
+      `;
+    }
+
+    /* ============================================================
+       BAB 03: DIMINISHING RETURNS CHART
+       ============================================================ */
+    function setCycleMode(mode, btnEl) {
+      const ids = [`btn-cycle-top`, `btn-cycle-bottom`, `btn-cycle-dd`];
+      ids.forEach(function (id) {
+        const el = document.getElementById(id);
+        if (el) el.classList.remove(`is-active`);
+      });
+      if (btnEl) btnEl.classList.add(`is-active`);
+      drawCycleSvg(mode);
+    }
+
+    function drawCycleSvg(mode) {
+      const svg = document.getElementById(`cycle-svg`);
+      if (!svg) return;
+      const cfg = CYCLE_DATA[mode] || CYCLE_DATA.fromTop;
+
+      const padL = 62;
+      const padR = 30;
+      const padT = 32;
+      const padB = 64;
+      const chartW = 760 - padL - padR;
+      const chartH = 310 - padT - padB;
+      const baselineY = padT + chartH;
+
+      let gridLines = ``;
+      const steps = 4;
+      for (let i = 0; i <= steps; i++) {
+        const val = (cfg.yMax / steps) * i;
+        const y = baselineY - (val / cfg.yMax) * chartH;
+        const label = mode === `drawdown` ? `-${Math.round(val)}%` : `${val.toFixed(val >= 10 ? 0 : 1)}×`;
+        gridLines += `
+          <line x1="${padL}" y1="${y}" x2="${padL + chartW}" y2="${y}" stroke="${i === 0 ? `var(--outline)` : `var(--outline-variant)`}" stroke-width="${i === 0 ? `2` : `1`}"/>
+          <text x="${padL - 10}" y="${y + 4}" text-anchor="end" font-family="Lexend, sans-serif" font-size="11" fill="var(--on-surface-variant)">${label}</text>
+        `;
+      }
+
+      const count = cfg.items.length;
+      const slotW = chartW / count;
+      const barW = Math.min(92, slotW * 0.56);
+
+      let bars = ``;
+      cfg.items.forEach(function (item, idx) {
+        const x = padL + idx * slotW + (slotW - barW) / 2;
+        const h = Math.max(8, (item.value / cfg.yMax) * chartH);
+        const y = baselineY - h;
+        const fillCol = item.isProjected ? `var(--surface-container-high)` : cfg.color;
+        const dashAttr = item.isProjected ? `stroke-dasharray="6 4"` : ``;
+        const valText = mode === `drawdown` ? `-${item.value}%` : `${item.value}×`;
+
+        bars += `
+          <rect x="${x}" y="${y}" width="${barW}" height="${h}" rx="14" fill="${fillCol}" stroke="var(--outline)" stroke-width="2" ${dashAttr}/>
+          <text x="${x + barW / 2}" y="${y - 10}" text-anchor="middle" font-family="DM Serif Display, serif" font-size="22" fill="var(--on-surface)">${valText}</text>
+          <text x="${x + barW / 2}" y="${baselineY + 22}" text-anchor="middle" font-family="Lexend, sans-serif" font-size="13" font-weight="600" fill="var(--on-surface)">${item.label}</text>
+          <text x="${x + barW / 2}" y="${baselineY + 40}" text-anchor="middle" font-family="Lexend, sans-serif" font-size="11" fill="var(--on-surface-variant)">${item.note}</text>
+        `;
+      });
+
+      svg.innerHTML = gridLines + bars;
+    }
+
+    /* ============================================================
+       BAB 04 & 05: DCA SIMULATOR (POV 2)
+       ============================================================ */
+    let currentDcaChunk = 1000;
+    let currentDcaExit = 40000;
+
+    function syncDcaChunkSlider(val) {
+      const num = Math.max(100, Number(val) || 1000);
+      currentDcaChunk = num;
+      const inputEl = document.getElementById(`dca-chunk-input`);
+      if (inputEl) inputEl.value = num;
+      renderDcaSim();
+    }
+
+    function syncDcaChunkInput(val) {
+      const num = Math.max(100, Math.min(100000, Number(val) || 1000));
+      currentDcaChunk = num;
+      const sliderEl = document.getElementById(`dca-chunk-slider`);
+      if (sliderEl) sliderEl.value = Math.min(10000, num);
+      renderDcaSim();
+    }
+
+    function updateDcaSim(val) {
+      currentDcaExit = Number(val) || 40000;
+      renderDcaSim();
+    }
+
+    function resetDcaDefaults() {
+      currentDcaChunk = 1000;
+      currentDcaExit = 40000;
+      const s1 = document.getElementById(`dca-chunk-slider`);
+      const i1 = document.getElementById(`dca-chunk-input`);
+      const s2 = document.getElementById(`dca-exit-slider`);
+      if (s1) s1.value = 1000;
+      if (i1) i1.value = 1000;
+      if (s2) s2.value = 40000;
+      renderDcaSim();
+    }
+
+    function renderDcaSim() {
+      const prices = [100000, 110000, 120000, 90000, 80000];
+      let totalBtc = 0;
+      prices.forEach(function (p) {
+        totalBtc += currentDcaChunk / p;
+      });
+      const totalIn = currentDcaChunk * prices.length;
+      const avgBuy = totalIn / totalBtc;
+      const totalOut = totalBtc * currentDcaExit;
+      const diff = totalOut - totalIn;
+      const pctChange = (diff / totalIn) * 100;
+
+      const chunkReadout = document.getElementById(`dca-chunk-readout`);
+      const exitReadout = document.getElementById(`dca-exit-readout`);
+      const inEl = document.getElementById(`dca-total-in`);
+      const outEl = document.getElementById(`dca-total-out`);
+      const sumEl = document.getElementById(`dca-result-summary`);
+      const bucketsEl = document.getElementById(`dca-flow-buckets`);
+
+      if (chunkReadout) chunkReadout.textContent = fmtUSD(currentDcaChunk);
+      if (exitReadout) exitReadout.textContent = fmtUSD(currentDcaExit);
+      if (inEl) inEl.textContent = fmtUSD(totalIn);
+      if (outEl) {
+        outEl.textContent = fmtUSD(totalOut);
+        outEl.className = diff < 0 ? `mini-stat-val is-danger` : `mini-stat-val is-teal`;
+      }
+
+      if (sumEl) {
+        const statusText = diff < 0
+          ? `Kamu mengumpulkan <strong>${totalBtc.toFixed(4)} BTC</strong> dengan harga rata-rata <strong>${fmtUSD(avgBuy)}/BTC</strong>. Saat terpaksa menjual di <strong>${fmtUSD(currentDcaExit)}</strong>, kamu menelan rugi fiat <strong>${fmtUSD(Math.abs(diff))} (${pctChange.toFixed(1)}%)</strong>.`
+          : `Dengan harga keluar di <strong>${fmtUSD(currentDcaExit)}</strong>, kamu berada di atas rata-rata beli <strong>${fmtUSD(avgBuy)}/BTC</strong> dengan untung <strong>+${fmtUSD(diff)} (+${pctChange.toFixed(1)}%)</strong>—yang dibayar oleh pembeli baru di level harga tersebut.`;
+        sumEl.innerHTML = `<p class="prose" style="margin:0; font-size:0.95rem;">${statusText}</p>`;
+      }
+
+      if (bucketsEl) {
+        if (diff < 0) {
+          const lossAbs = Math.abs(diff);
+          const toSellers = lossAbs * 0.72;
+          const toMiners = lossAbs * 0.18;
+          const toFees = lossAbs * 0.10;
+          const backPct = Math.max(4, Math.round((totalOut / totalIn) * 100));
+          bucketsEl.innerHTML = `
+            <div class="flow-bucket is-user">
+              <span class="kicker">Kembali ke Kantongmu</span>
+              <p class="mini-stat-val is-teal">${fmtUSD(totalOut)}</p>
+              <div class="flow-bar"><span style="width:${backPct}%"></span></div>
+              <p class="chart-sub">Diterima dari pembeli di harga ${fmtUSD(currentDcaExit)}.</p>
+            </div>
+            <div class="flow-bucket">
+              <span class="kicker">Kantong Penjual Pucuk</span>
+              <p class="mini-stat-val is-danger">${fmtUSD(toSellers)}</p>
+              <div class="flow-bar"><span style="width:72%"></span></div>
+              <p class="chart-sub">Uangmu sudah berpindah ke Early Whales &amp; trader yang take profit saat kamu beli di $90K–$120K.</p>
+            </div>
+            <div class="flow-bucket">
+              <span class="kicker">Miners &amp; Biaya Jaringan/Bursa</span>
+              <p class="mini-stat-val is-danger">${fmtUSD(toMiners + toFees)}</p>
+              <div class="flow-bar"><span style="width:28%"></span></div>
+              <p class="chart-sub">Terserap untuk bayar listrik penambangan (fiat), spread market maker, dan komisi exchange.</p>
+            </div>
+          `;
+        } else {
+          bucketsEl.innerHTML = `
+            <div class="flow-bucket is-user">
+              <span class="kicker">Modal Awal Kamu</span>
+              <p class="mini-stat-val">${fmtUSD(totalIn)}</p>
+              <div class="flow-bar"><span style="width:70%"></span></div>
+              <p class="chart-sub">Modal yang dulu masuk ke penjual di area $80K–$120K.</p>
+            </div>
+            <div class="flow-bucket is-user">
+              <span class="kicker">Keuntungan Fiat Realisasi</span>
+              <p class="mini-stat-val is-teal">+${fmtUSD(diff)}</p>
+              <div class="flow-bar"><span style="width:100%"></span></div>
+              <p class="chart-sub">Dibayar oleh pembeli berikutnya yang bersedia masuk di harga ${fmtUSD(currentDcaExit)}.</p>
+            </div>
+          `;
+        }
+      }
+    }
+
+    /* ============================================================
+       BAB 05: CRYPTO MULTIPLIER SIMULATOR
+       ============================================================ */
+    function updateMultiplierSim() {
+      const flowSlider = document.getElementById(`mult-flow-slider`);
+      const factorSlider = document.getElementById(`mult-factor-slider`);
+      if (!flowSlider || !factorSlider) return;
+
+      const flow = Number(flowSlider.value);
+      const factor = Number(factorSlider.value);
+      const mcapDelta = flow * factor;
+      const illusionGap = Math.abs(mcapDelta) - Math.abs(flow);
+
+      const flowReadout = document.getElementById(`mult-flow-readout`);
+      const factorReadout = document.getElementById(`mult-factor-readout`);
+      const mcapEl = document.getElementById(`mult-mcap-delta`);
+      const gapEl = document.getElementById(`mult-illusion-gap`);
+      const commEl = document.getElementById(`mult-commentary`);
+
+      const sign = flow > 0 ? `+` : flow < 0 ? `-` : ``;
+      if (flowReadout) flowReadout.textContent = `${sign}$${Math.abs(flow)} Miliar`;
+      if (factorReadout) factorReadout.textContent = `${factor}×`;
+      if (mcapEl) {
+        mcapEl.textContent = `${sign}$${Math.abs(mcapDelta)} Miliar`;
+        mcapEl.className = flow < 0 ? `mini-stat-val is-danger` : `mini-stat-val is-teal`;
+      }
+      if (gapEl) gapEl.textContent = `$${illusionGap} Miliar`;
+
+      if (commEl) {
+        if (flow > 0) {
+          commEl.textContent = `Dengan arus masuk riil cuma $${flow} Miliar ke order book yang tipis, kapitalisasi pasar di layar melambung +$${mcapDelta} Miliar. Selisih $${illusionGap} Miliar itu adalah kekayaan di atas kertas—tidak ada uang tunainya di bursa.`;
+        } else if (flow < 0) {
+          commEl.textContent = `Efek balik yang brutal: saat uang tunai cuma ditarik keluar $${Math.abs(flow)} Miliar (misal karena pengetatan likuiditas atau kepanikan), valuasi pasar menyusut -$${Math.abs(mcapDelta)} Miliar!`;
+        } else {
+          commEl.textContent = `Saat arus modal bersih seimbang ($0 Miliar), harga cenderung bergerak mendatar menunggu suntikan likuiditas baru atau tekanan jual.`;
+        }
+      }
+
+      drawMultiplierSvg(flow, mcapDelta);
+    }
+
+    function drawMultiplierSvg(flow, mcapDelta) {
+      const svg = document.getElementById(`mult-svg`);
+      if (!svg) return;
+
+      const midX = 320;
+      const maxScale = 450; // max possible mcap delta = 30*15 = 450
+      const maxBarW = 195;
+
+      const flowPx = Math.max(8, (Math.abs(flow) / maxScale) * maxBarW);
+      const mcapPx = Math.max(8, (Math.abs(mcapDelta) / maxScale) * maxBarW);
+      const isPos = flow >= 0;
+
+      const flowX = isPos ? midX : midX - flowPx;
+      const mcapX = isPos ? midX : midX - mcapPx;
+      const barCol = flow < 0 ? `var(--data-2)` : `var(--data-1)`;
+
+      const flowSign = flow > 0 ? `+` : flow < 0 ? `-` : ``;
+      const mcapSign = mcapDelta > 0 ? `+` : mcapDelta < 0 ? `-` : ``;
+      const flowTxt = `${flowSign}$${Math.abs(flow)} Mlr`;
+      const mcapTxt = `${mcapSign}$${Math.abs(mcapDelta)} Mlr`;
+
+      svg.innerHTML = `
+        <line x1="${midX}" y1="24" x2="${midX}" y2="215" stroke="var(--outline)" stroke-width="2"/>
+        <text x="${midX}" y="16" text-anchor="middle" font-family="Lexend, sans-serif" font-size="11" font-weight="600" fill="var(--on-surface-variant)">TITIK NOL ARUS MODAL (MILIAR USD)</text>
+
+        <text x="16" y="76" font-family="Lexend, sans-serif" font-size="12" font-weight="600" fill="var(--on-surface)">Uang Tunai Riil Masuk/Keluar</text>
+        <rect x="${flowX}" y="86" width="${flow === 0 ? 4 : flowPx}" height="32" rx="8" fill="var(--tertiary)" stroke="var(--outline)" stroke-width="2"/>
+        <text x="${isPos ? flowX + flowPx + 10 : flowX - 10}" y="107" text-anchor="${isPos ? `start` : `end`}" font-family="Lexend, sans-serif" font-size="13" font-weight="600" fill="var(--on-surface)">${flowTxt}</text>
+
+        <text x="16" y="152" font-family="Lexend, sans-serif" font-size="12" font-weight="600" fill="var(--on-surface)">Dampak ke Market Cap di Layar</text>
+        <rect x="${mcapX}" y="162" width="${mcapDelta === 0 ? 4 : mcapPx}" height="38" rx="10" fill="${barCol}" stroke="var(--outline)" stroke-width="2"/>
+        <text x="${isPos ? mcapX + mcapPx + 10 : mcapX - 10}" y="186" text-anchor="${isPos ? `start` : `end`}" font-family="DM Serif Display, serif" font-size="20" fill="var(--on-surface)">${mcapTxt}</text>
+
+        <text x="160" y="238" text-anchor="middle" font-family="Lexend, sans-serif" font-size="11" fill="var(--on-surface-variant)">← Outflow / Bear Market</text>
+        <text x="480" y="238" text-anchor="middle" font-family="Lexend, sans-serif" font-size="11" fill="var(--on-surface-variant)">Inflow / Bull Market →</text>
+      `;
+    }
+
+    /* ============================================================
+       BAB 06: ORDER BOOK $1M SIMULATOR (POV 3)
+       ============================================================ */
+    function setSellPreset(amount) {
+      const slider = document.getElementById(`ob-sell-slider`);
+      if (slider) slider.value = amount;
+      updateOrderBookSim(amount);
+    }
+
+    function updateOrderBookSim(val) {
+      const sellTotal = Number(val) || 5000;
+      const readout = document.getElementById(`ob-sell-readout`);
+      if (readout) readout.textContent = `${sellTotal.toLocaleString(`id-ID`)} BTC`;
+
+      let remaining = sellTotal;
+      let totalCashProceeds = 0;
+      let soldAt1M = 0;
+      let lastClearedPrice = 1000000;
+      const rowsState = [];
+
+      OB_LEVELS.forEach(function (lvl) {
+        if (remaining <= 0) {
+          rowsState.push({ level: lvl, filled: 0, status: `intact` });
+          return;
+        }
+        const take = Math.min(remaining, lvl.btcBid);
+        totalCashProceeds += take * lvl.price;
+        if (lvl.price === 1000000) soldAt1M = take;
+        remaining -= take;
+        lastClearedPrice = lvl.price;
+        const status = take >= lvl.btcBid && remaining > 0 ? `wiped` : `marginal`;
+        rowsState.push({ level: lvl, filled: take, status: status });
+      });
+
+      const soldTotalActual = sellTotal - remaining;
+      const avgPrice = soldTotalActual > 0 ? totalCashProceeds / soldTotalActual : 0;
+      const pctAt1M = sellTotal > 0 ? (soldAt1M / sellTotal) * 100 : 0;
+      const slippagePct = ((avgPrice - 1000000) / 1000000) * 100;
+
+      const avgEl = document.getElementById(`ob-avg-price`);
+      const lastEl = document.getElementById(`ob-last-price`);
+      const pctEl = document.getElementById(`ob-pct-1m`);
+      const slipEl = document.getElementById(`ob-slippage`);
+      const noteEl = document.getElementById(`ob-bankrun-note`);
+      const ladderEl = document.getElementById(`ob-ladder`);
+
+      if (avgEl) avgEl.textContent = fmtUSD(avgPrice);
+      if (lastEl) lastEl.textContent = remaining > 0 ? `< $180.000` : fmtUSD(lastClearedPrice);
+      if (pctEl) pctEl.textContent = `${pctAt1M.toFixed(1)}%`;
+      if (slipEl) slipEl.textContent = `${slippagePct.toFixed(1)}%`;
+
+      if (noteEl) {
+        if (sellTotal <= 500) {
+          noteEl.textContent = `Hanya ${sellTotal.toLocaleString(`id-ID`)} BTC yang dijual—pembeli di $1 juta masih cukup menampungnya. Ini yang bisa dinikmati segelintir orang paling cepat.`;
+        } else if (sellTotal <= 12000) {
+          noteEl.textContent = `Baru ${sellTotal.toLocaleString(`id-ID`)} BTC dilepas bersama-sama, hanya ${pctAt1M.toFixed(1)}% koin yang terjual di $1.000.000. Sisanya menyapu antrean bawah hingga rata-rata jatuh ke ${fmtUSD(avgPrice)}.`;
+        } else {
+          noteEl.textContent = `Inilah “Bank Run” versi kripto: ${sellTotal.toLocaleString(`id-ID`)} BTC (masih kurang dari 0,3% total suplai!) berebut pintu keluar. Cuma ${pctAt1M.toFixed(1)}% yang dapat harga $1 juta; sisanya terpaksa menerima harga jauh di bawah ekspektasi atau gagal terjual!`;
+        }
+      }
+
+      if (ladderEl) {
+        const maxBid = 40000;
+        let html = ``;
+        rowsState.forEach(function (r) {
+          const remainingBid = r.level.btcBid - r.filled;
+          const fillWidth = Math.max(4, Math.round((r.level.btcBid / maxBid) * 100));
+          const rowCls = r.status === `wiped` ? `ob-row is-wiped` : r.status === `marginal` ? `ob-row is-marginal` : `ob-row`;
+          const statusLabel = r.status === `wiped`
+            ? `Habis tersapu`
+            : r.status === `marginal`
+            ? `Sisa ${remainingBid.toLocaleString(`id-ID`)} BTC`
+            : `${r.level.btcBid.toLocaleString(`id-ID`)} BTC`;
+
+          html += `
+            <div class="${rowCls}">
+              <strong>${r.level.label}</strong>
+              <div class="ob-bar-track">
+                <div class="ob-bar-fill" style="width:${r.status === `wiped` ? 100 : fillWidth}%"></div>
+              </div>
+              <span class="num-col">${statusLabel}</span>
+            </div>
+          `;
+        });
+        ladderEl.innerHTML = html;
+      }
+    }
+
+    /* ============================================================
+       BAB 07: VERDICT SELECTOR
+       ============================================================ */
+    function selectVerdict(key, btnEl) {
+      const cards = document.querySelectorAll(`.persona-card`);
+      cards.forEach(function (c) { c.classList.remove(`is-selected`); });
+      if (btnEl) btnEl.classList.add(`is-selected`);
+
+      const v = VERDICT_DATA[key] || VERDICT_DATA.dogma;
+      const out = document.getElementById(`verdict-output`);
+      if (!out) return;
+      out.innerHTML = `
+        <div>
+          <span class="chip">${v.tag}</span>
+          <h3 class="subhead" style="margin-top: var(--space-sm);">${v.title}</h3>
+        </div>
+        <p class="prose" style="margin:0;">${v.body}</p>
+      `;
+    }
+
+    /* ============================================================
+       SCROLL REVEAL & INITIALIZATION
+       ============================================================ */
+    function initScrollReveal() {
+      const targets = document.querySelectorAll(`.reveal`);
+      if (!(`IntersectionObserver` in window)) {
+        targets.forEach(function (el) { el.classList.add(`is-visible`); });
+        return;
+      }
+      const obs = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add(`is-visible`);
+            obs.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.08 });
+      targets.forEach(function (el) { obs.observe(el); });
+    }
+
+    document.addEventListener(`DOMContentLoaded`, function () {
+      const navLinks = document.querySelectorAll(`.chapter-nav .pill-link`);
+      navLinks.forEach(function (link) {
+        link.addEventListener(`click`, function () {
+          navLinks.forEach(function (l) { l.classList.remove(`active`); });
+          link.classList.add(`active`);
+        });
+      });
+
+      selectActor(`whales`, document.querySelector(`.actor-btn`));
+      setLiqScenario(`normal`, document.getElementById(`btn-liq-normal`));
+      setCycleMode(`fromTop`, document.getElementById(`btn-cycle-top`));
+      renderDcaSim();
+      updateMultiplierSim();
+      updateOrderBookSim(5000);
+      selectVerdict(`dogma`, document.querySelector(`.persona-card`));
+      initScrollReveal();
+    });
+  </script>
+</body>
+</html>
